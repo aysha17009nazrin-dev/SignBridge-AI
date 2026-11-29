@@ -5,7 +5,7 @@ import tensorflow as tf
 import json
 import pandas as pd
 import matplotlib.pyplot as plt
-from PIL import Image
+from PIL import Image, ImageOps
 
 # -----------------------------------------
 # 1. PAGE CONFIGURATION
@@ -138,7 +138,8 @@ with tab1:
 
     if uploaded_file is not None:
 
-        image = Image.open(uploaded_file).convert("RGB")
+        image = Image.open(uploaded_file)
+        image = ImageOps.exif_transpose(image).convert("RGB")
 
         st.image(
             image,
