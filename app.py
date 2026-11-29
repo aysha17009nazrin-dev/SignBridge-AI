@@ -151,7 +151,7 @@ with tab1:
 
             resized_image = image.resize((64, 64))
 
-            image_array = np.array(resized_image)
+            image_array = np.array(resized_image).astype("float32")/255.0
 
             image_array = np.expand_dims(
                 image_array,
